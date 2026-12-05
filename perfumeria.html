@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALESKA · Que tu aroma hable por ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--sf:#161617;--sf2:#1e1e20;--ln:#2e2e31;--tx:#f2ede4;--mu:#9b9a97;--g1:#f3d98b;--g2:#c9a24a;--g3:#8a6a25;--gold:linear-gradient(135deg,var(--g1),var(--g2) 50%,var(--g3));--ok:#7fd0a0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -10%,#2a2417 0,var(--bg) 55%) fixed;color:var(--tx);font:300 16px/1.55 'Jost',system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+button,input,textarea{font:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+
+/* Hero */
+header{text-align:center;padding:64px 20px 34px;position:relative}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--g2);font-size:11px;letter-spacing:.5em;text-transform:uppercase}
+.orn::before,.orn::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--g2))}
+.orn::after{transform:scaleX(-1)}
+h1{font:700 clamp(46px,13vw,104px)/1.05 'Cinzel',Georgia,serif;letter-spacing:.18em;margin:18px 0 8px;padding-left:.18em;background:linear-gradient(100deg,var(--g3) 0%,var(--g1) 25%,var(--g2) 50%,var(--g1) 75%,var(--g3) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 4px 24px rgba(201,162,74,.25))}
+@keyframes shine{to{background-position:-220% 0}}
+.slogan{font:italic 500 clamp(20px,4.5vw,30px)/1.3 'Cormorant Garamond',Georgia,serif;color:var(--tx);letter-spacing:.04em}
+.sub{margin-top:14px;color:var(--mu);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:14px 16px;background:linear-gradient(var(--bg) 70%,transparent);flex-wrap:wrap}
+.tabs button{background:var(--sf);border:1px solid var(--ln);color:var(--mu);padding:11px 30px;border-radius:999px;cursor:pointer;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:500;transition:.25s}
+.tabs button:hover{color:var(--g1);border-color:var(--g3)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#14110a;border-color:transparent;box-shadow:0 6px 22px rgba(201,162,74,.35)}
+
+/* Catálogo */
+main{max-width:1120px;margin:0 auto;padding:20px 16px 150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{position:relative;background:linear-gradient(160deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:18px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:14px;transition:.3s;overflow:hidden;animation:up .6s both}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--gold)}
+.card:hover{transform:translateY(-5px);border-color:var(--g3);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(201,162,74,.12)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.fam{color:var(--g2);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.card h3{font:600 28px/1.1 'Cormorant Garamond',Georgia,serif;margin-top:4px}
+.notes{display:grid;gap:7px;font-size:14px;color:#cfcac0;border-top:1px solid var(--ln);padding-top:14px}
+.notes b{display:inline-block;min-width:68px;color:var(--g2);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.sz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.sz button{background:transparent;border:1px solid var(--ln);color:var(--mu);border-radius:12px;padding:11px 8px;cursor:pointer;font-size:13px;line-height:1.3;transition:.2s}
+.sz button span{display:block;font:600 19px 'Cormorant Garamond',serif;color:var(--tx);margin-top:2px}
+.sz button[aria-pressed="true"]{border-color:var(--g2);background:rgba(201,162,74,.1);color:var(--g1)}
+.sz button[aria-pressed="true"] span{color:var(--g1)}
+.add{border:0;background:var(--gold);color:#14110a;padding:13px;border-radius:12px;cursor:pointer;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px;transition:.2s}
+.add:hover{filter:brightness(1.1);transform:scale(1.015)}
+
+/* Barra de pedido */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-top:1px solid var(--g3);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar small{color:var(--mu);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.bar b{display:block;font:600 24px 'Cormorant Garamond',serif;color:var(--g1)}
+.bar button{border:0;background:var(--gold);color:#14110a;padding:13px 26px;border-radius:999px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:12px;cursor:pointer}
+.bar button:disabled{opacity:.35;cursor:not-allowed}
+
+/* Diálogo */
+dialog{border:1px solid var(--g3);border-radius:20px;background:var(--sf);color:var(--tx);width:min(560px,94vw);max-height:92vh;padding:26px;overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(3px)}
+dialog h2{font:600 30px 'Cormorant Garamond',serif;color:var(--g1);margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.line small{display:block;color:var(--mu)}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--g3);background:transparent;color:var(--g1);cursor:pointer}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.tot span:last-child{font:600 30px 'Cormorant Garamond',serif;color:var(--g1);letter-spacing:0}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 5px;color:var(--mu)}
+input,textarea{width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px}
+input:focus,textarea:focus{border-color:var(--g2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.row button{flex:1;min-width:140px;padding:13px;border-radius:12px;cursor:pointer;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:12px;border:1px solid var(--g3);background:transparent;color:var(--g1)}
+.row .pri{background:var(--gold);color:#14110a;border:0}
+.row .pri:disabled{opacity:.5;cursor:wait}
+.msg{font-size:14px;color:#e8a08a;min-height:20px;margin-top:12px}
+.note{font-size:12px;color:var(--mu);margin-top:10px}
+.done{text-align:center;padding:10px 0}
+.done .chk{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:34px;color:#14110a;background:var(--gold);box-shadow:0 0 40px rgba(201,162,74,.4)}
+.done p{color:#d6d1c7;margin:10px 0}
+.done .wa{display:inline-flex;align-items:center;gap:8px;background:rgba(127,208,160,.1);border:1px solid var(--ok);color:var(--ok);padding:10px 18px;border-radius:999px;font-size:14px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mu);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:0 16px 130px}
+footer em{display:block;font:italic 500 18px 'Cormorant Garamond',serif;letter-spacing:.04em;text-transform:none;color:var(--g2);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="orn">Perfumería</div>
+  <h1>ALESKA</h1>
+  <p class="slogan">Que tu aroma hable por ti</p>
+  <p class="sub">Fragancias originales · Full y decants</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Categorías"></nav>
+<main><div class="grid" id="grid"></div></main>
+<footer><em>Que tu aroma hable por ti</em>ALESKA · Perfumería</footer>
+
+<div class="bar">
+  <div><small id="count">0 productos</small><b id="sub">$0</b></div>
+  <button id="open" disabled>Ver pedido</button>
+</div>
+
+<dialog id="dlg">
+  <div id="form">
+    <h2>Tu pedido</h2>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+    <label for="nom">Nombre</label><input id="nom" autocomplete="name">
+    <label for="tel">Teléfono / WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 300 123 4567">
+    <label for="mail">Correo electrónico</label><input id="mail" type="email" autocomplete="email">
+    <label for="obs">Observaciones (opcional)</label><textarea id="obs" rows="2"></textarea>
+    <div class="row">
+      <button class="pri" id="send">Confirmar pedido</button>
+      <button id="close">Seguir eligiendo</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="note">Al confirmar, recibiremos tu pedido y te escribiremos por WhatsApp para coordinar pago y entrega.</p>
+  </div>
+  <div id="ok" class="done hidden">
+    <div class="chk">✓</div>
+    <h2>¡Pedido recibido!</h2>
+    <p id="okName"></p>
+    <p>En breve nos pondremos en contacto contigo por WhatsApp para confirmar los detalles de tu compra.</p>
+    <span class="wa">● WhatsApp · <b id="okTel"></b></span>
+    <div class="row"><button id="again">Volver a la tienda</button></div>
+  </div>
+</dialog>
+
+<script>
+// ===== CONFIGURACIÓN: edita estos datos =====
+const EMAIL = "iaossaleon@gmail.com";   // correo que recibe los pedidos
+const NEGOCIO = "ALESKA";
+const DECANT_ML = 10;                   // tamaño del decant
+// Cada perfume: n=nombre, f=familia, s=salida, c=corazón, b=fondo, ml=tamaño del frasco, full=precio full, dec=precio decant (COP)
+const P = {
+  hombres:[
+    {n:"Madera Noche",f:"Amaderado especiado",s:"Bergamota, pimienta rosa",c:"Cedro, lavanda",b:"Vetiver, ámbar",ml:100,full:320000,dec:42000},
+    {n:"Costa Azul",f:"Acuático cítrico",s:"Limón, menta",c:"Notas marinas, salvia",b:"Almizcle, musgo",ml:100,full:280000,dec:38000},
+    {n:"Cuero Negro",f:"Cuero ahumado",s:"Cardamomo, mandarina",c:"Cuero, incienso",b:"Haba tonka, pachulí",ml:100,full:350000,dec:48000},
+    {n:"Tabaco Dulce",f:"Oriental gourmand",s:"Canela, naranja",c:"Tabaco, vainilla",b:"Cacao, sándalo",ml:100,full:340000,dec:45000}
+  ],
+  mujeres:[
+    {n:"Jardín Blanco",f:"Floral blanco",s:"Pera, mandarina",c:"Jazmín, flor de azahar",b:"Almizcle blanco, cedro",ml:100,full:330000,dec:44000},
+    {n:"Rosa Ámbar",f:"Floral oriental",s:"Frambuesa, litchi",c:"Rosa de mayo, peonía",b:"Ámbar, vainilla",ml:100,full:360000,dec:50000},
+    {n:"Fruta Dorada",f:"Frutal gourmand",s:"Durazno, grosella",c:"Caramelo, iris",b:"Praliné, almizcle",ml:100,full:300000,dec:40000},
+    {n:"Lirio de Seda",f:"Floral polvoso",s:"Bergamota, aldehídos",c:"Lirio, violeta",b:"Sándalo, ámbar gris",ml:100,full:345000,dec:47000}
+  ],
+  unisex:[
+    {n:"Bosque Húmedo",f:"Verde amaderado",s:"Hojas de higuera, pino",c:"Musgo de roble, geranio",b:"Cedro, ámbar",ml:100,full:310000,dec:41000},
+    {n:"Oud Suave",f:"Oud ambarino",s:"Azafrán, cardamomo",c:"Oud, rosa",b:"Resinas, almizcle",ml:100,full:420000,dec:58000},
+    {n:"Té y Cítricos",f:"Fresco aromático",s:"Yuzu, bergamota",c:"Té verde, jengibre",b:"Almizcle, vetiver",ml:100,full:290000,dec:39000},
+    {n:"Sal y Vainilla",f:"Vainilla salada",s:"Sal marina, coco",c:"Vainilla, orquídea",b:"Sándalo, ámbar",ml:100,full:325000,dec:43000}
+  ]
+};
+const CAT={hombres:"Hombres",mujeres:"Mujeres",unisex:"Unisex"};
+// =============================================
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+n.toLocaleString("es-CO");
+let cat="hombres", sel={}, cart=[];
+
+function tabs(){
+  const nav=document.querySelector(".tabs"); nav.innerHTML="";
+  Object.keys(CAT).forEach(k=>{
+    const b=document.createElement("button");
+    b.textContent=CAT[k]; b.setAttribute("role","tab"); b.setAttribute("aria-selected",k===cat);
+    b.onclick=()=>{cat=k;tabs();grid()};
+    nav.appendChild(b);
+  });
+}
+function grid(){
+  const g=$("grid"); g.innerHTML="";
+  P[cat].forEach((p,i)=>{
+    const id=cat+i, t=sel[id]||"full";
+    const d=document.createElement("article"); d.className="card"; d.style.animationDelay=(i*80)+"ms";
+    d.innerHTML=`<div><div class="fam">${p.f}</div><h3>${p.n}</h3></div>
+    <div class="notes"><span><b>Salida</b> ${p.s}</span><span><b>Corazón</b> ${p.c}</span><span><b>Fondo</b> ${p.b}</span></div>
+    <div class="sz">
+      <button data-t="full" aria-pressed="${t==="full"}">Full ${p.ml} ml<span>${fmt(p.full)}</span></button>
+      <button data-t="dec" aria-pressed="${t==="dec"}">Decant ${DECANT_ML} ml<span>${fmt(p.dec)}</span></button>
+    </div>
+    <button class="add">Agregar al pedido</button>`;
+    d.querySelectorAll(".sz button").forEach(b=>b.onclick=()=>{sel[id]=b.dataset.t;grid()});
+    d.querySelector(".add").onclick=()=>add(p,t);
+    g.appendChild(d);
+  });
+}
+function add(p,t){
+  const key=p.n+t, it=cart.find(x=>x.key===key);
+  if(it)it.q++; else cart.push({key,n:p.n,tam:t==="full"?`Full ${p.ml} ml`:`Decant ${DECANT_ML} ml`,pr:t==="full"?p.full:p.dec,q:1});
+  upd();
+}
+const total=()=>cart.reduce((a,x)=>a+x.pr*x.q,0);
+function upd(){
+  const n=cart.reduce((a,x)=>a+x.q,0);
+  $("count").textContent=n+(n===1?" producto":" productos");
+  $("sub").textContent=fmt(total()); $("tot").textContent=fmt(total());
+  $("open").disabled=!n;
+  const L=$("lines"); L.innerHTML="";
+  cart.forEach(x=>{
+    const r=document.createElement("div"); r.className="line";
+    r.innerHTML=`<div>${x.n}<small>${x.tam} · ${fmt(x.pr)}</small></div>
+    <div class="qty"><button aria-label="Quitar uno">−</button><span>${x.q}</span><button aria-label="Agregar uno">+</button></div>`;
+    const [m,p]=r.querySelectorAll("button");
+    m.onclick=()=>{x.q--; if(x.q<=0)cart=cart.filter(y=>y!==x); upd(); if(!cart.length)$("dlg").close()};
+    p.onclick=()=>{x.q++;upd()};
+    L.appendChild(r);
+  });
+}
+function pedidoTexto(){
+  return cart.map(x=>`${x.n} (${x.tam}) x${x.q} = ${fmt(x.pr*x.q)}`).join("\n");
+}
+$("open").onclick=()=>{$("msg").textContent="";$("form").classList.remove("hidden");$("ok").classList.add("hidden");$("dlg").showModal()};
+$("close").onclick=()=>$("dlg").close();
+$("again").onclick=()=>$("dlg").close();
+
+$("send").onclick=async()=>{
+  const nom=$("nom").value.trim(), tel=$("tel").value.trim(), mail=$("mail").value.trim(), msg=$("msg");
+  if(!nom||!tel||!mail){msg.textContent="Completa nombre, teléfono y correo para continuar.";return}
+  if(!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent="Revisa que el correo esté bien escrito.";return}
+  if(tel.replace(/\D/g,"").length<7){msg.textContent="Revisa el número de teléfono.";return}
+  const btn=$("send"); btn.disabled=true; btn.textContent="Enviando…"; msg.textContent="";
+  const datos={
+    _subject:`Nuevo pedido ${NEGOCIO} · ${nom}`, _template:"table", _captcha:"false", _replyto:mail,
+    "Teléfono del cliente":tel, "Correo del cliente":mail, "Nombre":nom,
+    "Pedido":pedidoTexto(), "Precio final":fmt(total())+" COP", "Observaciones":$("obs").value.trim()||"—"
+  };
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(datos)});
+    const j=await r.json();
+    if(!r.ok||j.success==="false")throw new Error();
+    $("okName").textContent=`Gracias, ${nom.split(" ")[0]}. Tu pedido por ${fmt(total())} quedó registrado.`;
+    $("okTel").textContent=tel;
+    $("form").classList.add("hidden"); $("ok").classList.remove("hidden");
+    cart=[]; upd(); ["nom","tel","mail","obs"].forEach(i=>$(i).value="");
+  }catch(e){
+    msg.textContent="No pudimos enviar el pedido. Revisa tu conexión e inténtalo de nuevo.";
+  }finally{btn.disabled=false; btn.textContent="Confirmar pedido"}
+};
+tabs(); grid(); upd();
+</script>
+</body>
+</html>
